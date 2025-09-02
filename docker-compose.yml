@@ -1,0 +1,14 @@
+services:
+  db:
+    image: mariadb:11.4
+    container_name: mariadb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: password   # root password
+    ports:
+      - "3306:3306"                   # expose DB on localhost:3306
+    volumes:
+      - db_data:/var/lib/mysql        # persist DB data
+
+volumes:
+  db_data:
